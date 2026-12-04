@@ -1,0 +1,72 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Project scaffold and configuration": [
+      {
+        "executionId": "ef4532f8-e564-44c7-9fa6-2105e6de62a5",
+        "chatSessionId": "sess_3a583727-805b-492b-abd7-fa928b575a46",
+        "timestamp": 1796147364763
+      },
+      {
+        "executionId": "ef4532f8-e564-44c7-9fa6-2105e6de62a5",
+        "chatSessionId": "sess_3a583727-805b-492b-abd7-fa928b575a46",
+        "timestamp": 1796153691819
+      }
+    ],
+    "2. CRC16 and Base45 utility modules": [
+      {
+        "executionId": "2723888a-b955-45d7-ab0d-2a56a25b5a81",
+        "chatSessionId": "sess_3a583727-805b-492b-abd7-fa928b575a46",
+        "timestamp": 1796153727738
+      },
+      {
+        "executionId": "2723888a-b955-45d7-ab0d-2a56a25b5a81",
+        "chatSessionId": "sess_3a583727-805b-492b-abd7-fa928b575a46",
+        "timestamp": 1796154432253
+      }
+    ],
+    "3. Core codec module (`src/lib/fiche-codec.ts`)": [
+      {
+        "executionId": "2723888a-b955-45d7-ab0d-2a56a25b5a81",
+        "chatSessionId": "sess_3a583727-805b-492b-abd7-fa928b575a46",
+        "timestamp": 1796154444695
+      },
+      {
+        "executionId": "2723888a-b955-45d7-ab0d-2a56a25b5a81",
+        "chatSessionId": "sess_3a583727-805b-492b-abd7-fa928b575a46",
+        "timestamp": 1796156968523
+      }
+    ],
+    "4. Unit test suite (`src/lib/__tests__/fiche-codec.test.ts`)": [
+      {
+        "executionId": "2723888a-b955-45d7-ab0d-2a56a25b5a81",
+        "chatSessionId": "sess_3a583727-805b-492b-abd7-fa928b575a46",
+        "timestamp": 1796156981732
+      },
+      {
+        "executionId": "2723888a-b955-45d7-ab0d-2a56a25b5a81",
+        "chatSessionId": "sess_3a583727-805b-492b-abd7-fa928b575a46",
+        "timestamp": 1796157887661
+      }
+    ],
+    "5. Property-based test suite (`src/lib/__tests__/fiche-codec.property.test.ts`)": [
+      {
+        "executionId": "2723888a-b955-45d7-ab0d-2a56a25b5a81",
+        "chatSessionId": "sess_3a583727-805b-492b-abd7-fa928b575a46",
+        "timestamp": 1796157000522
+      },
+      {
+        "executionId": "2723888a-b955-45d7-ab0d-2a56a25b5a81",
+        "chatSessionId": "sess_3a583727-805b-492b-abd7-fa928b575a46",
+        "timestamp": 1796157888651
+      }
+    ],
+    "6. Crypto utilities and keypair store": [
+      {
+        "executionId": "2723888a-b955-45d7-ab0d-2a56a25b5a81",
+        "chatSessionId": "sess_3a583727-805b-492b-abd7-fa928b575a46",
+        "timestamp": 1796157906197
+      }
+    ]
+  }
+}

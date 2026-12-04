@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "verify-fiche-codec-legacy",
+      "description": "Legacy alias kept for history. Disabled because verify-codec.json runs the same tests plus PBT and typecheck. Do not enable both: a single save would run the suite twice.",
+      "enabled": false,
+      "trigger": "PostFileSave",
+      "matcher": "src/lib/(fiche-codec|crypto)",
+      "action": {
+        "type": "command",
+        "command": "npx vitest run src/lib/__tests__/fiche-codec.test.ts 2>&1"
+      },
+      "timeout": 120
+    }
+  ]
+}

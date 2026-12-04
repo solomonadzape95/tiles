@@ -1,0 +1,26 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "verify-codec-on-save",
+      "description": "Run the codec unit + PBT suite and typecheck whenever the agent saves a codec, crypto, keypair, or fiche-file module.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)src/lib/(fiche-codec|crypto-utils|keypair-store|pin-store|fiche-file)\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npx vitest run src/lib/__tests__/fiche-codec.test.ts src/lib/__tests__/fiche-codec.property.test.ts && npx tsc --noEmit"
+      },
+      "timeout": 120
+    },
+    {
+      "name": "verify-after-spec-task",
+      "description": "After a spec task completes, run the full test suite and typecheck so a task checkbox is only marked done with evidence.",
+      "trigger": "PostTaskExecution",
+      "action": {
+        "type": "command",
+        "command": "npm test && npx tsc --noEmit"
+      },
+      "timeout": 180
+    }
+  ]
+}
