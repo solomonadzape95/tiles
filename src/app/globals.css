@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  TILES — Colour tokens                                               */
+/* ------------------------------------------------------------------ */
+:root {
+  /* Reader / Studio hardware surfaces */
+  --void:     #0A0A0C;
+  --phosphor: #39FF14;
+  --amber:    #FFB000;
+  --crimson:  #FF2A2A;
+  --dim:      #1A1A1E;
+
+  /* Teenage Engineering-style archival paper */
+  --paper:    #ECECEA;
+  --surface:  #F5F5F2;
+  --ink:      #111111;
+  --muted:    #666660;
+  --rule:     #D2D2CC;
+  --accent:   #B83A12;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Tailwind v4 theme — colour + typography tokens                     */
+/* ------------------------------------------------------------------ */
+@theme inline {
+  /* Colour palette */
+  --color-void:     var(--void);
+  --color-phosphor: var(--phosphor);
+  --color-amber:    var(--amber);
+  --color-crimson:  var(--crimson);
+  --color-dim:      var(--dim);
+
+  --color-paper:    var(--paper);
+  --color-surface:  var(--surface);
+  --color-ink:      var(--ink);
+  --color-muted:    var(--muted);
+  --color-rule:     var(--rule);
+  --color-accent:   var(--accent);
+
+  /* Typography */
+  --font-sans:  "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono:  "JetBrains Mono", monospace;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base styles                                                         */
+/* ------------------------------------------------------------------ */
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Landing — hero card reveal                                         */
+/* ------------------------------------------------------------------ */
+@keyframes tiles-card-rise {
+  from {
+    opacity: 0;
+    translate: 0 120px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.hero-rise {
+  animation: tiles-card-rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    animation: none;
+    opacity: 1;
+    translate: none;
+  }
+}
