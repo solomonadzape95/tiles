@@ -1,8 +1,9 @@
 // Static file server for the `out/` export. Used by `npm start` on hosts
 // (e.g. Render web services) that need a listening process. No dependencies.
 import { createServer } from 'node:http';
+import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { stat } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 
 const ROOT = resolve(process.cwd(), 'out');
@@ -33,14 +34,35 @@ const TYPES = {
   '.fiche': 'application/octet-stream',
 };
 
-// Same headers as vercel.json.
+const cspFor = (scriptHashes = '') =>
+  `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'${scriptHashes}; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`;
+
 const SECURITY_HEADERS = {
-  'Content-Security-Policy':
-    "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+  'Content-Security-Policy': cspFor(),
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
   'Permissions-Policy': 'camera=(self)',
 };
+
+// Next's static export boots React with inline <script> tags. Allow exactly
+// those scripts by hash, per HTML file, instead of 'unsafe-inline'.
+const INLINE_SCRIPT = /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;
+const htmlCsp = new Map();
+async function indexHtml(dir) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const p = join(dir, entry.name);
+    if (entry.isDirectory()) await indexHtml(p);
+    else if (entry.name.endsWith('.html')) {
+      const html = await readFile(p, 'utf8');
+      const hashes = new Set();
+      for (const m of html.matchAll(INLINE_SCRIPT)) {
+        if (m[1]) hashes.add(`'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);
+      }
+      htmlCsp.set(p, cspFor(hashes.size ? ' ' + [...hashes].join(' ') : ''));
+    }
+  }
+}
+await indexHtml(ROOT);
 
 async function isFile(p) {
   try {
@@ -97,6 +119,7 @@ const server = createServer(async (req, res) => {
         ? 'no-cache'
         : 'public, max-age=3600',
     ...SECURITY_HEADERS,
+    ...(htmlCsp.has(file) ? { 'Content-Security-Policy': htmlCsp.get(file) } : {}),
   });
   if (req.method === 'HEAD') {
     res.end();
